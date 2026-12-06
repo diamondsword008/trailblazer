@@ -5,3 +5,4 @@ setup.txt
 test_data.py
 /venv
 /venv/*
+.DS_Store
