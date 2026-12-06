@@ -1,8 +1,13 @@
+# .env
 .env
+secrets.zip
+
+# virtual environment
+/venv
+
+# files not needed on the github
 map.osm
 setup.sql
 setup.txt
-test_data.py
-/venv
-/venv/*
+extract_data.py
 .DS_Store
