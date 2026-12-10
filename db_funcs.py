@@ -36,6 +36,20 @@ def get_all_trails():
     cursor.close()
     return query
 
+def add_trail(name: str, type: str, surface: str, difficulty: str, length: float, address: str, lat: float, lon: float, notes: None | str=None):
+    """Adds a trail to the database. 
+    Type must be either 'Park', 'Trail', or 'Bike Path'.
+    Surface must be either 'Dirt', 'Gravel', or 'Paved'.
+    Difficulty must be either 'Easy', 'Moderate', or 'Hard'. 
+    Returns True on completion."""
+    notes1 = "NULL" if notes == None else notes
+    connection = pymysql.connect(host=db_host, database=db_name, user=db_user, password=db_pass)
+    cursor = connection.cursor()
+    cursor.execute(f"INSERT INTO trailblazer.TrailInfo (name, type, surface, diff, length, address, notes, th_lat, th_lon) VALUES ('{name}', '{type}', '{surface}', '{difficulty}', '{length}', '{address}', '{notes1}', '{lat}', '{lon}');")
+    connection.commit()
+    cursor.close()
+    return True    
+
 def get_trail_segments(trail_id: int):
     """Gets all trail segment data for the specified trail_id. Returns a tuple of tuples. The order is (lat1, lon1, lat2, lon2)"""
     connection = pymysql.connect(host=db_host, database=db_name, user=db_user, password=db_pass)
@@ -46,4 +60,5 @@ def get_trail_segments(trail_id: int):
     return query
 
 if __name__ == "__main__":
-    print(get_all_trails())
+    pass
+    # add_trail("River Drive Park", "Park", "Paved", "Easy", 0, "J9C6+XW, Des Moines, IA 50313", 41.6225468, -93.6383389, "fuckass address lmao")
