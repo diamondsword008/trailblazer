@@ -1,5 +1,6 @@
 # .env
 .env
+secrets/
 secrets.zip
 
 # virtual environment
@@ -11,3 +12,7 @@ setup.sql
 setup.txt
 extract_data.py
 .DS_Store
+
+# Pycharm
+.idea/
+**/__pycache__
